@@ -1,0 +1,12 @@
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+tmp/
+node_modules/

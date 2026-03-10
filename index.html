@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skatt 2026 | Jobbskatteavdrag Kalkylator</title>
+    <meta name="description" content="Beräkna ditt jobbskatteavdrag för 2026 snabbt och enkelt.">
+    
+    <!-- PWA meta tags -->
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <h1>Skattekollen 2026</h1>
+            <p class="subtitle">Beräkna ditt jobbskatteavdrag baserat på nya reglerna för 2026.</p>
+
+            <div class="input-group">
+                <label for="income">Månadslön (före skatt)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="income" placeholder="Ex: 35000" step="500" value="35000">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="taxRate">Kommunalskatt (%)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="taxRate" placeholder="Ex: 32.24" step="0.01" value="32.24">
+                </div>
+            </div>
+
+            <label>Din ålder vid årets ingång</label>
+            <div class="toggle-group">
+                <button id="ageUnder" class="toggle-btn active" onclick="setAge(false)">Under 66 år</button>
+                <button id="ageOver" class="toggle-btn" onclick="setAge(true)">66 år eller äldre</button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Estimerat jobbskatteavdrag</div>
+                <div class="result-container">
+                    <span id="resultValue" class="result-value">0</span>
+                    <span class="result-currency">kr/år</span>
+                </div>
+                <div id="monthlyInfo" style="margin-top: 8px; font-size: 14px; color: var(--text-muted);">
+                    (~ <span id="monthlyValue">0</span> kr/mån)
+                </div>
+            </div>
+
+            <!-- Ad Placeholder -->
+            <div class="ad-placeholder">
+                Google Ads / AdSense Placeholder
+            </div>
+        </div>
+    </main>
+
+    <script src="src/logic/calculator.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('SW registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
