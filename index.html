@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skatt 2026 | Jobbskatteavdrag Kalkylator</title>
     <meta name="description" content="Beräkna ditt jobbskatteavdrag för 2026 snabbt och enkelt.">
-    
+
     <!-- PWA meta tags -->
     <meta name="theme-color" content="#0f172a">
     <link rel="manifest" href="manifest.json">
@@ -16,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <main class="container">
         <div class="card">
@@ -66,11 +68,12 @@
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(err => {
+                navigator.serviceWorker.register('sw.js').catch(err => {
                     console.log('SW registration failed: ', err);
                 });
             });
         }
     </script>
 </body>
+
 </html>
